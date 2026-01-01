@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIA Collectivités — L'intelligence administrative au service du temps public</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --muted: #64748b;
+      --accent: #0f172a;
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --primary-dark: #1e40af;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --shadow: rgba(15,23,42,0.04);
+      --shadow-lg: rgba(15,23,42,0.08);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --muted: #94a3b8;
+      --accent: #f1f5f9;
+      --border: #334155;
+      --shadow: rgba(0,0,0,0.2);
+      --shadow-lg: rgba(0,0,0,0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--accent);
+      line-height: 1.6;
+    }
+
+    /* Header moderne */
+    .header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--accent);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg);
+      border-color: var(--primary);
+    }
+
+    /* Container principal */
+    .container {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    /* Hero section épuré */
+    .hero {
+      text-align: center;
+      margin-bottom: 64px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(59,130,246,0.1));
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: 24px;
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      font-weight: 400;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Cards modernes */
+    .cards-section {
+      margin-bottom: 80px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.2);
+    }
+
+    .card-badge {
+      padding: 4px 10px;
+      background: rgba(16,185,129,0.1);
+      color: var(--success);
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card-badge.new {
+      background: rgba(37,99,235,0.1);
+      color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons modernes */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--card);
+      border-color: var(--primary);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 14px;
+    }
+
+    /* Stats section */
+    .stats {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .stats h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 32px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 40px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .container {
+        padding: 40px 16px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .header-content {
+        padding: 0 16px;
+      }
+
+      .logo {
+        font-size: 16px;
+      }
+
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+      }
+    }
+
+    /* Animations subtiles */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .card {
+      animation: slideIn 0.5s ease;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">N</div>
+        <span>NOIA Collectivités</span>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="Changer de thème">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span>✨</span>
+        Plateforme d'Intelligence Administrative
+      </div>
+      <h1>
+        L'IA au service des<br>
+        <span class="highlight">Secrétaires généraux de Mairie</span>
+      </h1>
+      <p>
+        Optimisez votre gestion administrative avec des outils d'intelligence artificielle dédiés aux communes de moins de 3 500 habitants.
+      </p>
+      <div class="hero-cta">
+        <a href="/qg/login.html" class="btn btn-primary">
+          <span>Accéder au QG</span>
+          <span>→</span>
+        </a>
+        <a href="/telechargement" class="btn btn-outline">
+          <span>📥</span>
+          <span>Télécharger RustDesk</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-section">
+      <div class="section-title">Nos services</div>
+      <div class="cards-grid">
+        <!-- Card QG -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">🏢</div>
+            <div class="card-badge">Privé</div>
+          </div>
+          <h3>QG Numérique</h3>
+          <p>Votre tableau de bord centralisé avec accès aux GPT spécialisés, bases documentaires et outils de gestion administrative.</p>
+          <div class="card-footer">
+            <a href="/qg/login.html" class="btn btn-primary">Se connecter</a>
+            <a href="/qg/logout.html" class="btn btn-outline btn-sm">Effacer ma session</a>
+          </div>
+          <div class="card-meta">
+            <div class="card-meta-item">
+              <span>🔐</span>
+              <span>Sécurisé</span>
+            </div>
+            <div class="card-meta-item">
+              <span>⚡</span>
+              <span>Disponible 24/7</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card RustDesk -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">🖥️</div>
+            <div class="card-badge new">Nouveau</div>
+          </div>
+          <h3>Assistance à distance</h3>
+          <p>Téléchargez RustDesk pour bénéficier du support à distance de votre Secrétaire Général de Mairie numérique.</p>
+          <div class="card-footer">
+            <a href="/telechargement" class="btn btn-primary">Télécharger</a>
+          </div>
+          <div class="card-meta">
+            <div class="card-meta-item">
+              <span>🆓</span>
+              <span>Gratuit</span>
+            </div>
+            <div class="card-meta-item">
+              <span>🔒</span>
+              <span>RGPD conforme</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Support -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">📞</div>
+            <div class="card-badge">Support</div>
+          </div>
+          <h3>Besoin d'aide ?</h3>
+          <p>Notre équipe est à votre écoute pour répondre à vos questions et vous accompagner dans l'utilisation de la plateforme.</p>
+          <div class="card-footer">
+            <a href="mailto:support@noia.erelys.fr" class="btn btn-primary">Nous contacter</a>
+          </div>
+          <div class="card-meta">
+            <div class="card-meta-item">
+              <span>⏱️</span>
+              <span>Réponse sous 24h</span>
+            </div>
+            <div class="card-meta-item">
+              <span>💬</span>
+              <span>Support dédié</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <h2>🌟 NOIA en chiffres</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value">3-5</div>
+          <div class="stat-label">Communes accompagnées</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">24/7</div>
+          <div class="stat-label">Disponibilité</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Sécurisé & conforme RGPD</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>
+        <strong>NOIA Collectivités</strong> © 2025 · L'intelligence administrative au service du temps public
+      </p>
+      <p style="margin-top: 8px;">
+        <a href="https://noia.erelys.fr">Documentation</a> ·
+        <a href="mailto:support@noia.erelys.fr">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Gestion du thème clair/sombre
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('noia_theme', newTheme);
+
+      const icon = document.getElementById('themeIcon');
+      icon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    }
+
+    // Initialiser le thème au chargement
+    (function initTheme() {
+      const savedTheme = localStorage.getItem('noia_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+      }
+    })();
+
+    // Animation au scroll pour les cards (optionnel)
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.card').forEach(card => {
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>

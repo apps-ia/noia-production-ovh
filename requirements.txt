@@ -1,0 +1,8 @@
+# Dépendances pour la veille automatique NOIA_Collectivités
+
+# API OpenAI pour la génération de contenu IA
+openai>=1.12.0
+
+# Utilitaires (optionnels mais recommandés)
+python-dotenv>=1.0.0  # Pour charger les variables d'environnement depuis .env
+requests>=2.31.0      # Pour d'éventuelles requêtes HTTP futures

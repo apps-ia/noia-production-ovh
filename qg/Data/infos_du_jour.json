@@ -1,0 +1,50 @@
+{
+  "date": "Lundi 10 novembre 2025",
+  "sections": {
+    "Ressources humaines": {
+      "tag": "FPT",
+      "items": [
+        "Préparer les entretiens professionnels avant la fin du mois.",
+        "Vérifier les droits à congés des agents à temps non complet.",
+        "Mettre à jour les dossiers d’AM/MP avec les justificatifs récents."
+      ],
+      "link": "#"
+    },
+    "Finances / M57": {
+      "tag": "Budget",
+      "items": [
+        "Contrôler les mandats en attente de signature.",
+        "Vérifier l’imputation des dépenses d’investissement en M57.",
+        "Préparer le calendrier budgétaire pour le prochain exercice."
+      ],
+      "link": "#"
+    },
+    "Urbanisme / PLU": {
+      "tag": "Droits des sols",
+      "items": [
+        "Suivre les DAACT en cours et vérifier les délais de recours.",
+        "Contrôler la conformité des affichages de permis en mairie.",
+        "Mettre à jour le tableau de suivi des déclarations préalables."
+      ],
+      "link": "#"
+    },
+    "Numérique & RGPD": {
+      "tag": "Outils & données",
+      "items": [
+        "Planifier une sauvegarde manuelle des dossiers sensibles.",
+        "Mettre à jour les modèles de formulaires selon la conformité RGPD.",
+        "Lister les besoins de formation numérique des agents."
+      ],
+      "link": "#"
+    },
+    "Élus / Vie municipale": {
+      "tag": "Collectivités",
+      "items": [
+        "Préparer la communication interne sur la prochaine séance du conseil.",
+        "Mettre à jour les délégations en vigueur.",
+        "Prévoir les ordres du jour du mois suivant."
+      ],
+      "link": "#"
+    }
+  }
+}

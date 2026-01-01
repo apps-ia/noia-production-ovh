@@ -1,0 +1,42 @@
+{
+  "onedrive": {
+    "base_url": "https://onedrive.live.com/",
+    "folders": {
+      "rh": {
+        "name": "Ressources Humaines",
+        "url": "https://onedrive.live.com/?id=VOTRE_DOSSIER_RH",
+        "description": "Dossiers RH, contrats, formation des agents"
+      },
+      "finances": {
+        "name": "Finances / Budget",
+        "url": "https://onedrive.live.com/?id=VOTRE_DOSSIER_FINANCES",
+        "description": "Budgets, comptabilité, M57"
+      },
+      "juridique": {
+        "name": "Juridique / Affaires légales",
+        "url": "https://onedrive.live.com/?id=VOTRE_DOSSIER_JURIDIQUE",
+        "description": "Contrats, conventions, contentieux"
+      },
+      "urbanisme": {
+        "name": "Urbanisme / PLU",
+        "url": "https://onedrive.live.com/?id=VOTRE_DOSSIER_URBANISME",
+        "description": "Permis, autorisations, PLU"
+      },
+      "numerique": {
+        "name": "Numérique / RGPD",
+        "url": "https://onedrive.live.com/?id=VOTRE_DOSSIER_NUMERIQUE",
+        "description": "Données, RGPD, infrastructure IT"
+      }
+    }
+  },
+  "instructions": {
+    "comment_obtenir_liens": [
+      "1. Allez sur onedrive.live.com",
+      "2. Naviguez vers le dossier souhaité",
+      "3. Cliquez sur 'Partager'",
+      "4. Cliquez sur 'Copier le lien'",
+      "5. Collez le lien dans ce fichier"
+    ],
+    "exemple_lien": "https://onedrive.live.com/?id=ABC123XYZ&cid=DEF456"
+  }
+}

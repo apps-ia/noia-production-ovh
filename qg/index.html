@@ -1,0 +1,1896 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Espace NOIA_SGM — Studio numérique personnel</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #0f172a;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #e2e8f0;
+      --glass: rgba(255,255,255,0.9);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+    }
+
+    body { color: var(--accent); }
+
+    .app {
+      display: flex;
+      height: 100vh;
+      gap: 20px;
+      padding: 24px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+    }
+
+    .brand-info h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--accent);
+    }
+
+    .brand-info p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+
+    .nav {
+      margin-bottom: 16px;
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .nav-group-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      font-weight: 600;
+    }
+
+    .nav button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      margin-bottom: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .nav button .icon {
+      font-size: 18px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .nav button:hover {
+      background: #f8fafc;
+      color: var(--accent);
+    }
+
+    .nav button.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 14px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .commune-selector label {
+      font-size: 13px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .commune-selector select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .sidebar-meta {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    .header {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-left h2 {
+      font-size: 22px;
+      margin: 0;
+      color: var(--accent);
+    }
+
+    .header-left p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .header-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      color: var(--muted);
+      background: #f9fafb;
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .user-info-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .user-info-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-logout {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-logout:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Content area */
+    .content {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.2fr);
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title span.icon {
+      font-size: 18px;
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .panel-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+      overflow-y: auto;
+      padding-right: 4px;
+      max-height: 260px;
+    }
+
+    .info-card {
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--glass);
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 120px;
+    }
+
+    .info-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .info-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .info-list {
+      list-style: disc;
+      padding-left: 18px;
+      margin: 0;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .info-list li {
+      margin-bottom: 4px;
+    }
+
+    .info-footer {
+      margin-top: auto;
+      text-align: right;
+    }
+
+    .info-link {
+      font-size: 11px;
+      color: var(--primary);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .info-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Notes & To-Do */
+    .notes-block {
+      margin-top: 14px;
+    }
+
+    .notes-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 70px;
+      max-height: 120px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      font-size: 13px;
+      resize: vertical;
+    }
+
+    .notes-actions {
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    .btn-primary {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(37,99,235,0.35);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .todo-block {
+      margin-top: 12px;
+    }
+
+    .todo-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #16a34a;
+    }
+
+    .todo-input {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .todo-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 120px;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .todo-item:last-child { border-bottom: 0; }
+
+    .todo-item label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .todo-delete {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .todo-delete:hover {
+      color: var(--danger);
+    }
+
+    /* Right panel (actions, agenda, rappels) */
+    .right-panel-section {
+      margin-bottom: 14px;
+    }
+
+    .right-panel-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title span.icon {
+      font-size: 16px;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-quick {
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--accent);
+      justify-content: space-between;
+    }
+
+    .btn-quick:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: #e5f6ff;
+      color: #0369a1;
+    }
+
+    .agenda-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .agenda-item {
+      padding: 6px 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .agenda-item:last-child {
+      border-bottom: 0;
+    }
+
+    .agenda-time {
+      font-weight: 600;
+      margin-right: 6px;
+      color: var(--accent);
+    }
+
+    .agenda-label {
+      color: var(--muted);
+    }
+
+    .reminder-list {
+      list-style: disc;
+      padding-left: 16px;
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .status-ok { background: var(--success); }
+
+    .status-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Formations view */
+    .formation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .formation-card {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .formation-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .formation-chip {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .formation-body {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .formation-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .link-ghost {
+      font-size: 12px;
+      color: var(--primary);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .link-ghost:hover {
+      text-decoration: underline;
+    }
+
+    /* Scrollbars */
+    .nav::-webkit-scrollbar,
+    .info-grid::-webkit-scrollbar,
+    .todo-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .nav::-webkit-scrollbar-thumb,
+    .info-grid::-webkit-scrollbar-thumb,
+    .todo-list::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .app { padding: 12px; }
+      .sidebar { display: none; }
+      .content { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .header { flex-direction: column; align-items: flex-start; }
+      .header-right { width: 100%; flex-direction: column; }
+      .user-badge { width: 100%; justify-content: space-between; }
+      .btn-logout { width: 100%; justify-content: center; }
+    }
+
+    /* Chatbot flottant */
+    .chatbot-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+      border: 0;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .chatbot-fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.5);
+    }
+
+    .chatbot-fab:active {
+      transform: scale(0.95);
+    }
+
+    /* Modal overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Modal de sélection des GPT */
+    .chatbot-selector {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 480px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chatbot-selector-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .chatbot-selector-header h3 {
+      font-size: 24px;
+      margin: 0 0 8px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .chatbot-selector-header p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .gpt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .gpt-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #f9fafb;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gpt-card:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateX(4px);
+    }
+
+    .gpt-card .icon {
+      font-size: 32px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .gpt-card-content {
+      flex: 1;
+    }
+
+    .gpt-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 4px;
+    }
+
+    .gpt-card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .modal-close {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: #f9fafb;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Modal ChatGPT */
+    .chatgpt-modal {
+      background: var(--card);
+      border-radius: 20px;
+      width: 90%;
+      max-width: 1000px;
+      height: 85vh;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.3s ease;
+    }
+
+    .chatgpt-modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+    }
+
+    .chatgpt-modal-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .chatgpt-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chatgpt-modal-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .chatgpt-modal-body {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chatgpt-modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      .chatbot-fab {
+        width: 56px;
+        height: 56px;
+        font-size: 24px;
+      }
+
+      .chatbot-selector {
+        padding: 24px;
+      }
+
+      .chatgpt-modal {
+        width: 95%;
+        height: 90vh;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">N</div>
+      <div class="brand-info">
+        <h1>Espace NOIA_SGM</h1>
+        <p>Studio numérique personnel</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group">
+        <div class="nav-group-title">Tableau de bord</div>
+        <button class="active" onclick="setActiveSection('dashboard')">
+          <span class="icon">📊</span>
+          <span>Vue d’ensemble</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">GPT NOIA</div>
+        <button onclick="openExternal('gpt_rh')">
+          <span class="icon">🧾</span>
+          <span>NOIA_RH</span>
+        </button>
+        <button onclick="openExternal('gpt_finances')">
+          <span class="icon">💰</span>
+          <span>NOIA_FINANCES</span>
+        </button>
+        <button onclick="openExternal('gpt_juridique')">
+          <span class="icon">⚖️</span>
+          <span>NOIA_JURIDIQUE</span>
+        </button>
+        <button onclick="openExternal('gpt_urbanisme')">
+          <span class="icon">🏗️</span>
+          <span>NOIA_URBANISME</span>
+        </button>
+        <button onclick="openExternal('gpt_numerique')">
+          <span class="icon">💻</span>
+          <span>NOIA_NUMERIQUE</span>
+        </button>
+      </div>
+
+           <div class="nav-group">
+        <div class="nav-group-title">Outils IA & Docs</div>
+        <button onclick="openExternal('perplexity')">
+          <span class="icon">🔍</span>
+          <span>Perplexity Pro</span>
+        </button>
+        <button onclick="openExternal('notebooklm')">
+          <span class="icon">🧠</span>
+          <span>NotebookLM</span>
+        </button>
+        <button onclick="openExternal('docs')">
+          <span class="icon">📚</span>
+          <span>Base documentaire</span>
+        </button>
+        <button onclick="openExternal('onlyoffice')">
+          <span class="icon">📄</span>
+          <span>OnlyOffice</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Communication</div>
+        <button onclick="openExternal('mails_agenda')">
+          <span class="icon">✉️</span>
+          <span>Mails & Agenda</span>
+        </button>
+        <button onclick="openExternal('newsletters')">
+          <span class="icon">📰</span>
+          <span>Newsletters</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Formations NOIA</div>
+        <button onclick="setActiveSection('formations')">
+          <span class="icon">🎓</span>
+          <span>Catalogue formations</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Laboratoire</div>
+        <button onclick="openExternal('lab_claude')">
+          <span class="icon">⚗️</span>
+          <span>NOIA_LAB / Claude</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Configuration</div>
+        <button onclick="setActiveSection('parametres')">
+          <span class="icon">⚙️</span>
+          <span>Paramètres</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="commune-selector">
+        <label for="communeSelect">Commune active</label>
+        <select id="communeSelect">
+          <option value="communeA">Commune A </option>
+          <option value="communeB">Commune B </option>
+          <option value="communeC">Commune C </option>
+        </select>
+      </div>
+      <div class="sidebar-meta">
+        <div id="currentDate"></div>
+        <div>Espace NOIA_SGM — L’intelligence administrative au service du temps public</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Header -->
+    <header class="header">
+  <div class="header-left">
+    <h2>QG NOIA_SGM</h2>
+    <p>L’intelligence administrative au service du temps public</p>
+    <div class="header-tags">
+      <span class="chip">Communes &lt; 3 500 hab.</span>
+      <span class="chip">Rôle : Secrétaire Générale de Mairie numérique</span>
+    </div>
+  </div>
+      <div class="header-right">
+        <div class="user-badge">
+          <div class="user-avatar">N</div>
+          <div>
+            <div class="user-info-title">Nora</div>
+            <div class="user-info-sub">SGM numérique · NOIA_Collectivités</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="logout()" title="Se déconnecter">
+          <span>🚪</span>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <div class="content" id="contentDashboard">
+      <!-- Panel gauche -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <span class="icon">🧾</span>
+              <span>Infos du jour — NOIA_Collectivités</span>
+            </div>
+            <div class="panel-subtitle" id="infosDate">Synthèse du jour</div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn-outline" onclick="refreshInfosDuJour()">Rafraîchir</button>
+            <button class="btn-outline" onclick="openExternal('veille_archive')">Archives veille</button>
+          </div>
+        </div>
+
+        <div class="info-grid" id="infoGrid"></div>
+
+        <div class="notes-block">
+          <div class="notes-title">🗒️ Notes rapides</div>
+          <textarea id="notesArea" class="notes-area" placeholder="Idées, rappels, points à voir avec le maire..."></textarea>
+          <div class="notes-actions">
+            <button class="btn-primary" onclick="saveNotes()">💾 Sauvegarder</button>
+          </div>
+        </div>
+
+<div class="todo-block">
+  <div class="todo-title">✅ To-Do</div>
+
+  <!-- Barre d'ajout -->
+  <div style="display:flex; gap:6px; margin-bottom:6px;">
+    <input id="todoInput" class="todo-input" placeholder="Nouvelle tâche..." style="flex:1;" />
+   <input type="file" id="todoFile" style="font-size:11px;" multiple />
+   <button class="btn-primary" onclick="addTodoWithFiles()">➕ Ajouter</button>
+  </div>
+
+  <ul id="todoList" class="todo-list"></ul>
+
+  <div class="notes-actions" style="display:flex; justify-content:space-between; align-items:center;">
+    <button class="btn-primary" onclick="archiveCompleted()">📦 Archiver les tâches terminées</button>
+    <button class="btn-outline" onclick="toggleArchives()">📂 Archives</button>
+  </div>
+
+  <div class="todo-archive" id="archiveSection" style="display:none; margin-top:10px;">
+    <div class="todo-title" style="color:#64748b;">📁 Archives</div>
+    <ul id="archiveList" class="todo-list" style="max-height:100px;"></ul>
+  </div>
+</div>
+
+      </section>
+
+      <!-- Panel droit -->
+      <aside class="panel">
+ <div class="right-panel-section">
+  <div class="section-title">
+    <span class="icon">📂</span>
+    <span>Bases documentaires</span>
+  </div>
+  <div class="quick-actions">
+    <button class="btn-quick" onclick="openExternal('docs_rh')">
+      <span>RH</span>
+      <span class="badge">📁</span>
+    </button>
+    <button class="btn-quick" onclick="openExternal('docs_finances')">
+      <span>Finances</span>
+      <span class="badge">📁</span>
+    </button>
+    <button class="btn-quick" onclick="openExternal('docs_juridique')">
+      <span>Juridique</span>
+      <span class="badge">📁</span>
+    </button>
+    <button class="btn-quick" onclick="openExternal('docs_urbanisme')">
+      <span>Urbanisme</span>
+      <span class="badge">📁</span>
+    </button>
+    <button class="btn-quick" onclick="openExternal('docs_numerique')">
+      <span>Numérique</span>
+      <span class="badge">📁</span>
+    </button>
+  </div>
+</div>
+
+
+        <div class="right-panel-section">
+          <div class="section-title">
+            <span class="icon">📅</span>
+            <span>Agenda du jour</span>
+          </div>
+          <ul class="agenda-list">
+            <li class="agenda-item">
+              <span class="agenda-time">09:00</span>
+              <span class="agenda-label">Revue mails et dossiers urgents</span>
+            </li>
+            <li class="agenda-item">
+              <span class="agenda-time">11:00</span>
+              <span class="agenda-label">Point finances / mandats en attente</span>
+            </li>
+            <li class="agenda-item">
+              <span class="agenda-time">14:30</span>
+              <span class="agenda-label">Préparation conseil municipal</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="right-panel-section">
+          <div class="section-title">
+            <span class="icon">🔔</span>
+            <span>Rappels</span>
+          </div>
+          <ul class="reminder-list">
+            <li>Mettre à jour la veille NOIA dans les archives.</li>
+            <li>Vérifier les modèles d’actes utilisés cette semaine.</li>
+            <li>Préparer les thèmes de la prochaine newsletter.</li>
+          </ul>
+        </div>
+
+        <div class="footer">
+          <div class="status-group">
+            <span><span class="status-dot status-ok"></span>OpenAI</span>
+            <span><span class="status-dot status-ok"></span>Perplexity</span>
+            <span><span class="status-dot status-ok"></span>Microsoft 365</span>
+            <span><span class="status-dot status-ok"></span>OnlyOffice</span>
+          </div>
+          <div>v1.0 · Espace NOIA_SGM</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Formations NOIA -->
+    <div class="content" id="contentFormations" style="display:none;">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <span class="icon">🎓</span>
+              <span>Catalogue Formations NOIA</span>
+            </div>
+            <div class="panel-subtitle">
+              Structuration de ton offre : espace de travail, atelier IA et formation-conseil pour mairies.
+            </div>
+          </div>
+        </div>
+
+        <div class="formation-grid">
+          <div class="formation-card">
+            <div class="formation-title">
+              <span>🧩 Espace NOIA_SGM</span>
+              <span class="formation-chip">Outil quotidien</span>
+            </div>
+            <div class="formation-body">
+              Tableau de bord personnel du Secrétaire Général de Mairie numérique : veille, accès aux GPT NOIA,
+              documents, notes, To-Do. Sert aussi de démonstrateur lors de tes interventions.
+            </div>
+            <div class="formation-footer">
+              <span>Public : toi + démonstration</span>
+              <a class="link-ghost" href="javascript:void(0)" onclick="setActiveSection('dashboard')">
+                Ouvrir l’Espace
+              </a>
+            </div>
+          </div>
+
+          <div class="formation-card">
+            <div class="formation-title">
+              <span>⚙️ Atelier IA pour mairies</span>
+              <span class="formation-chip">Atelier pratique</span>
+            </div>
+            <div class="formation-body">
+              Session de formation-action “Comment utiliser l’IA pour gagner 2h par jour à la mairie”.
+              Découverte de ChatGPT, Perplexity, Copilot, bonnes pratiques RGPD, cas concrets
+              (délibérations, budget, RH, communication).
+            </div>
+            <div class="formation-footer">
+              <span>Public : agents / SG / élus</span>
+              <a class="link-ghost" href="javascript:void(0)">
+                Préparer un atelier (Teams / PPT)
+              </a>
+            </div>
+          </div>
+
+          <div class="formation-card">
+            <div class="formation-title">
+              <span>📚 NOIA_Collectivités Formation</span>
+              <span class="formation-chip">Offre conseil</span>
+            </div>
+            <div class="formation-body">
+              Programme structuré de formations : modules sur l’IA, la sécurisation juridique,
+              l’organisation numérique et la mise en place d’un “bureau augmenté” dans les petites communes.
+            </div>
+            <div class="formation-footer">
+              <span>Public : interco, réseaux, CDG</span>
+              <a class="link-ghost" href="javascript:void(0)">
+                Esquisser le catalogue
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Paramètres -->
+    <div class="content" id="contentParametres" style="display:none;">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <span class="icon">⚙️</span>
+              <span>Paramètres du studio</span>
+            </div>
+            <div class="panel-subtitle">
+              Liens vers GPT, bases documentaires, Perplexity, OnlyOffice, mails/agenda et archives de veille.
+            </div>
+          </div>
+        </div>
+        <p style="font-size:14px; color:var(--muted);">
+          Les liens externes sont définis dans l’objet <code>externalLinks</code> du script.
+          Tu pourras les déplacer dans un fichier de configuration JSON ou une base de paramètres plus tard.
+        </p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Liens externes – à personnaliser
+  const externalLinks = {
+    gpt_rh:       "https://chatgpt.com/g/g-68e68c82fccc819185b73079b7312179-noia-rh",          // NOIA_RH
+    gpt_finances: "https://chatgpt.com/g/g-68e68ed7b7088191a366db8a58db6d38-noia-finances",          // NOIA_FINANCES
+    gpt_juridique:"https://chatgpt.com/g/g-68e68f8c9bc48191981b12ecfdeaf022-noia-juridique",          // NOIA_JURIDIQUE
+    gpt_urbanisme:"https://chatgpt.com/g/g-690bc6c407108191bf0e36d28231a740-noia-urbanisme",          // NOIA_URBANISME
+    gpt_numerique:"https://chatgpt.com/g/g-68e690f63cb481919362f87d9b290fb3-noia-numerique",          // NOIA_NUMERIQUE
+
+    docs_rh:       "#",
+    docs_finances: "#",
+    docs_juridique:"#",
+    docs_urbanisme:"#",
+    docs_numerique:"#",
+
+    perplexity:   "https://www.perplexity.ai/",
+    notebooklm:   "https://notebooklm.google.com/",
+    docs:         "https://onedrive.live.com/",
+    onlyoffice:   "https://ton-domaine-onlyoffice",
+    mails_agenda: "https://outlook.office.com/calendar",
+    newsletters:  "#",
+    lab_claude:   "https://claude.ai/",
+    veille_archive: "#"
+  };
+
+  function openExternal(key) {
+    const url = externalLinks[key];
+    if (!url || url === "#") {
+      alert("Lien non configuré pour : " + key);
+      return;
+    }
+    window.open(url, "_blank");
+  }
+
+  // Navigation sections
+  function setActiveSection(section) {
+    const navButtons = document.querySelectorAll(".nav button");
+    navButtons.forEach(btn => btn.classList.remove("active"));
+
+    document.getElementById("contentDashboard").style.display = "none";
+    document.getElementById("contentFormations").style.display = "none";
+    document.getElementById("contentParametres").style.display = "none";
+
+    if (section === "dashboard") {
+      document.getElementById("contentDashboard").style.display = "grid";
+      navButtons.forEach(btn => {
+        if (btn.innerText.includes("Vue d’ensemble")) btn.classList.add("active");
+      });
+    } else if (section === "formations") {
+      document.getElementById("contentFormations").style.display = "grid";
+      navButtons.forEach(btn => {
+        if (btn.innerText.includes("Catalogue formations")) btn.classList.add("active");
+      });
+    } else if (section === "parametres") {
+      document.getElementById("contentParametres").style.display = "grid";
+      navButtons.forEach(btn => {
+        if (btn.innerText.includes("Paramètres")) btn.classList.add("active");
+      });
+    }
+  }
+
+  // Date
+  function formatDateFr(date) {
+    return date.toLocaleDateString("fr-FR", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  }
+
+  const now = new Date();
+  document.getElementById("currentDate").textContent = formatDateFr(now);
+  document.getElementById("infosDate").textContent = "Synthèse du " + formatDateFr(now);
+
+  // Infos du jour (avec bloc Élus)
+  const defaultInfos = {
+    RH: [
+      "Préparer les entretiens professionnels avant la fin du mois.",
+      "Mettre à jour les droits à congés des agents à temps non complet.",
+      "Actualiser les dossiers AT/MP avec les justificatifs récents."
+    ],
+    Finances: [
+      "Contrôler les mandats en attente de signature.",
+      "Vérifier l’imputation des dépenses d’investissement en M57.",
+      "Préparer le calendrier budgétaire du prochain exercice."
+    ],
+    Urbanisme: [
+      "Suivre les DAACT en cours et vérifier les délais de recours.",
+      "Contrôler la conformité des affichages de permis en mairie.",
+      "Mettre à jour le tableau de suivi des déclarations préalables."
+    ],
+    Numerique: [
+      "Planifier une sauvegarde manuelle des dossiers sensibles.",
+      "Mettre à jour les modèles de formulaires en vérifiant la conformité RGPD.",
+      "Lister les besoins de formation numérique pour les agents."
+    ],
+    Elus: [
+      "Mettre à jour la liste des élus et des délégations.",
+      "Préparer la communication interne sur les élections municipales.",
+      "Vérifier les formations obligatoires des élus et les prochaines sessions."
+    ]
+  };
+
+  function renderInfosDuJour(data) {
+    const grid = document.getElementById("infoGrid");
+    grid.innerHTML = "";
+
+    const categories = [
+      { key: "RH",        label: "Ressources humaines",     icon: "🧾", tag: "FPT" },
+      { key: "Finances",  label: "Finances / M57",          icon: "💰", tag: "Budget" },
+      { key: "Urbanisme", label: "Urbanisme / PLU",         icon: "🏗️", tag: "Droit des sols" },
+      { key: "Numerique", label: "Numérique & RGPD",        icon: "💻", tag: "Outils & données" },
+      { key: "Elus",      label: "Élus / élections mun.",   icon: "🏛️", tag: "Mandats" }
+    ];
+
+    categories.forEach(cat => {
+      const items = (data && data[cat.key]) || defaultInfos[cat.key] || [];
+      const card = document.createElement("div");
+      card.className = "info-card";
+      card.innerHTML = `
+        <div class="info-header">
+          <div class="info-title">${cat.icon} ${cat.label}</div>
+          <div class="info-tag">${cat.tag}</div>
+        </div>
+        <ul class="info-list">
+          ${items.map(i => `<li>${i}</li>`).join("")}
+        </ul>
+        <div class="info-footer">
+          <a class="info-link" href="javascript:void(0)" onclick="openExternal('veille_archive')">
+            Voir détail / archives
+          </a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  async function refreshInfosDuJour() {
+    try {
+      const res = await fetch("data/infos_du_jour.json", { cache: "no-store" });
+      if (!res.ok) {
+        renderInfosDuJour(null);
+        return;
+      }
+      const json = await res.json();
+      renderInfosDuJour(json.infos || json);
+      if (json.date) {
+        document.getElementById("infosDate").textContent = "Synthèse du " + json.date;
+      }
+    } catch (e) {
+      console.warn("Impossible de charger infos_du_jour.json, utilisation du contenu par défaut.", e);
+      renderInfosDuJour(null);
+    }
+  }
+
+  // Initial
+  renderInfosDuJour(null);
+
+  // Notes (localStorage)
+  const notesArea = document.getElementById("notesArea");
+  notesArea.value = localStorage.getItem("noia_notes") || "";
+
+  function saveNotes() {
+    localStorage.setItem("noia_notes", notesArea.value);
+    alert("Notes sauvegardées localement.");
+  }
+
+  // To-Do (localStorage)
+  const todoInput = document.getElementById("todoInput");
+  const todoList = document.getElementById("todoList");
+  let todos = JSON.parse(localStorage.getItem("noia_todos") || "[]");
+
+  function renderTodos() {
+    todoList.innerHTML = "";
+    todos.forEach((todo, index) => {
+      const li = document.createElement("li");
+      li.className = "todo-item";
+      li.innerHTML = `
+        <label>
+          <input type="checkbox" ${todo.done ? "checked" : ""} onchange="toggleTodo(${index})" />
+          <span style="text-decoration:${todo.done ? "line-through" : "none"}">${todo.text}</span>
+        </label>
+        <button class="todo-delete" onclick="deleteTodo(${index})">✕</button>
+      `;
+      todoList.appendChild(li);
+    });
+  }
+
+  function saveTodos() {
+    localStorage.setItem("noia_todos", JSON.stringify(todos));
+    renderTodos();
+  }
+
+  function addTodo(text) {
+    todos.push({ text, done: false });
+    saveTodos();
+  }
+
+  function toggleTodo(index) {
+    todos[index].done = !todos[index].done;
+    saveTodos();
+  }
+
+  function deleteTodo(index) {
+    todos.splice(index, 1);
+    saveTodos();
+  }
+
+  todoInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const txt = todoInput.value.trim();
+      if (!txt) return;
+      addTodo(txt);
+      todoInput.value = "";
+    }
+  });
+
+  renderTodos();
+// === TO-DO AVEC JUSQU'À 3 FICHIERS / ARCHIVES ===
+
+// Ajout d'une tâche avec jusqu’à 3 fichiers
+async function addTodoWithFiles() {
+  const text = todoInput.value.trim();
+  const fileInput = document.getElementById("todoFile");
+  const files = Array.from(fileInput.files);
+
+  if (!text) return;
+
+  // Limite à 3 fichiers maximum
+  const limitedFiles = files.slice(0, 3);
+  const attachments = await Promise.all(limitedFiles.map(async file => ({
+    name: file.name,
+    data: await readFileAsBase64(file)
+  })));
+
+  todos.push({
+    text,
+    done: false,
+    files: attachments
+  });
+
+  saveTodos();
+  todoInput.value = "";
+  fileInput.value = "";
+}
+
+// Lecture d'un fichier en base64 (stockable localement)
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// Affichage de la liste des tâches
+function renderTodos() {
+  todoList.innerHTML = "";
+  todos.forEach((todo, index) => {
+    const li = document.createElement("li");
+    li.className = "todo-item";
+
+    const attachmentsHTML = (todo.files || [])
+      .map(f => `<a href="${f.data}" download="${f.name}" title="${f.name}" style="font-size:12px; margin-right:4px;">📄</a>`)
+      .join("");
+
+    li.innerHTML = `
+      <label>
+        <input type="checkbox" ${todo.done ? "checked" : ""} onchange="toggleTodo(${index})" />
+        <span style="text-decoration:${todo.done ? "line-through" : "none"}">${todo.text}</span>
+      </label>
+      <div>
+        ${attachmentsHTML}
+        <button class="todo-delete" onclick="deleteTodo(${index})" title="Supprimer">✕</button>
+      </div>
+    `;
+    todoList.appendChild(li);
+  });
+}
+
+// Ajout via la touche Entrée
+todoInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") addTodoWithFiles();
+});
+
+// === ARCHIVAGE ===
+function archiveCompleted() {
+  const completed = todos.filter(t => t.done);
+  if (!completed.length) {
+    alert("Aucune tâche terminée à archiver.");
+    return;
+  }
+
+  let archives = JSON.parse(localStorage.getItem("noia_todos_archive") || "[]");
+  archives = [...archives, ...completed];
+  localStorage.setItem("noia_todos_archive", JSON.stringify(archives));
+
+  todos = todos.filter(t => !t.done);
+  saveTodos();
+  renderArchives();
+  alert(completed.length + " tâche(s) archivée(s).");
+}
+
+// Affichage / masquage de la section Archives
+function toggleArchives() {
+  const section = document.getElementById("archiveSection");
+  section.style.display = section.style.display === "none" ? "block" : "none";
+}
+
+// Affichage des archives (masquées par défaut)
+function renderArchives() {
+  const archives = JSON.parse(localStorage.getItem("noia_todos_archive") || "[]");
+  const list = document.getElementById("archiveList");
+  list.innerHTML = "";
+
+  if (!archives.length) {
+    list.innerHTML = `<li style="font-size:12px;color:#9ca3af;">(aucune archive)</li>`;
+    return;
+  }
+
+  archives.forEach((todo, index) => {
+    const attachmentsHTML = (todo.files || [])
+      .map(f => `<a href="${f.data}" download="${f.name}" title="${f.name}" style="font-size:12px; margin-right:4px;">📄</a>`)
+      .join("");
+
+    const li = document.createElement("li");
+    li.className = "todo-item";
+    li.innerHTML = `
+      <span>${todo.text}</span>
+      <div>
+        ${attachmentsHTML}
+        <button class="todo-delete" onclick="restoreArchive(${index})" title="Restaurer">↩️</button>
+      </div>
+    `;
+    list.appendChild(li);
+  });
+}
+
+// Restauration d'une tâche archivée
+function restoreArchive(index) {
+  let archives = JSON.parse(localStorage.getItem("noia_todos_archive") || "[]");
+  const item = archives.splice(index, 1)[0];
+  todos.push(item);
+  localStorage.setItem("noia_todos_archive", JSON.stringify(archives));
+  saveTodos();
+  renderArchives();
+}
+
+// Initialisation
+renderTodos();
+renderArchives();
+
+// === CHATBOT ASSISTANT NOIA ===
+const gptData = [
+  {
+    id: 'gpt_rh',
+    icon: '🧾',
+    title: 'NOIA_RH',
+    desc: 'Ressources humaines & fonction publique territoriale',
+    url: externalLinks.gpt_rh
+  },
+  {
+    id: 'gpt_finances',
+    icon: '💰',
+    title: 'NOIA_FINANCES',
+    desc: 'Budget, comptabilité M57, finances locales',
+    url: externalLinks.gpt_finances
+  },
+  {
+    id: 'gpt_juridique',
+    icon: '⚖️',
+    title: 'NOIA_JURIDIQUE',
+    desc: 'Droit administratif & sécurisation juridique',
+    url: externalLinks.gpt_juridique
+  },
+  {
+    id: 'gpt_urbanisme',
+    icon: '🏗️',
+    title: 'NOIA_URBANISME',
+    desc: 'PLU, permis de construire, droit des sols',
+    url: externalLinks.gpt_urbanisme
+  },
+  {
+    id: 'gpt_numerique',
+    icon: '💻',
+    title: 'NOIA_NUMERIQUE',
+    desc: 'RGPD, outils numériques, organisation',
+    url: externalLinks.gpt_numerique
+  }
+];
+
+function openChatbotSelector() {
+  document.getElementById('chatbotSelectorOverlay').classList.add('active');
+}
+
+function closeChatbotSelector() {
+  document.getElementById('chatbotSelectorOverlay').classList.remove('active');
+}
+
+function openGptModal(gptId) {
+  const gpt = gptData.find(g => g.id === gptId);
+  if (!gpt || !gpt.url || gpt.url === '#') {
+    alert('GPT non configuré : ' + gptId);
+    return;
+  }
+
+  document.getElementById('chatgptModalTitle').innerHTML = `<span>${gpt.icon}</span> ${gpt.title}`;
+  document.getElementById('chatgptIframe').src = gpt.url;
+
+  closeChatbotSelector();
+  document.getElementById('chatgptModalOverlay').classList.add('active');
+}
+
+function closeChatgptModal() {
+  document.getElementById('chatgptModalOverlay').classList.remove('active');
+  // Vider l'iframe pour économiser les ressources
+  setTimeout(() => {
+    document.getElementById('chatgptIframe').src = '';
+  }, 300);
+}
+
+// Fermer les modals en cliquant sur l'overlay
+document.addEventListener('click', function(e) {
+  if (e.target.id === 'chatbotSelectorOverlay') {
+    closeChatbotSelector();
+  }
+  if (e.target.id === 'chatgptModalOverlay') {
+    closeChatgptModal();
+  }
+});
+
+// Échap pour fermer les modals
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeChatbotSelector();
+    closeChatgptModal();
+  }
+});
+
+// === DÉCONNEXION ===
+function logout() {
+  if (confirm('Voulez-vous vraiment vous déconnecter ?')) {
+    localStorage.removeItem('noia_auth_time');
+    window.location.href = '/';
+  }
+}
+
+// Vérifier l'authentification au chargement
+function checkAuth() {
+  const authTime = localStorage.getItem('noia_auth_time');
+  if (!authTime) {
+    window.location.href = '/';
+    return;
+  }
+
+  // Vérifier si la session est toujours valide (24h)
+  const now = Date.now();
+  const elapsed = now - parseInt(authTime);
+  const ONE_DAY = 24 * 60 * 60 * 1000;
+
+  if (elapsed >= ONE_DAY) {
+    alert('Votre session a expiré. Veuillez vous reconnecter.');
+    localStorage.removeItem('noia_auth_time');
+    window.location.href = '/';
+  }
+}
+
+// Vérifier l'authentification au chargement de la page
+checkAuth();
+</script>
+
+<!-- Bouton flottant chatbot -->
+<button class="chatbot-fab" onclick="openChatbotSelector()" title="Assistant NOIA">
+  💬
+</button>
+
+<!-- Modal sélecteur de GPT -->
+<div id="chatbotSelectorOverlay" class="modal-overlay">
+  <div class="chatbot-selector">
+    <div class="chatbot-selector-header">
+      <h3><span>💬</span> Assistant NOIA</h3>
+      <p>Choisissez votre assistant spécialisé</p>
+    </div>
+
+    <div class="gpt-list">
+      <div class="gpt-card" onclick="openGptModal('gpt_rh')">
+        <div class="icon">🧾</div>
+        <div class="gpt-card-content">
+          <div class="gpt-card-title">NOIA_RH</div>
+          <div class="gpt-card-desc">Ressources humaines & FPT</div>
+        </div>
+      </div>
+
+      <div class="gpt-card" onclick="openGptModal('gpt_finances')">
+        <div class="icon">💰</div>
+        <div class="gpt-card-content">
+          <div class="gpt-card-title">NOIA_FINANCES</div>
+          <div class="gpt-card-desc">Budget, M57, finances locales</div>
+        </div>
+      </div>
+
+      <div class="gpt-card" onclick="openGptModal('gpt_juridique')">
+        <div class="icon">⚖️</div>
+        <div class="gpt-card-content">
+          <div class="gpt-card-title">NOIA_JURIDIQUE</div>
+          <div class="gpt-card-desc">Droit administratif</div>
+        </div>
+      </div>
+
+      <div class="gpt-card" onclick="openGptModal('gpt_urbanisme')">
+        <div class="icon">🏗️</div>
+        <div class="gpt-card-content">
+          <div class="gpt-card-title">NOIA_URBANISME</div>
+          <div class="gpt-card-desc">PLU & droit des sols</div>
+        </div>
+      </div>
+
+      <div class="gpt-card" onclick="openGptModal('gpt_numerique')">
+        <div class="icon">💻</div>
+        <div class="gpt-card-content">
+          <div class="gpt-card-title">NOIA_NUMERIQUE</div>
+          <div class="gpt-card-desc">RGPD & outils numériques</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="modal-close" onclick="closeChatbotSelector()">Fermer</button>
+  </div>
+</div>
+
+<!-- Modal ChatGPT -->
+<div id="chatgptModalOverlay" class="modal-overlay">
+  <div class="chatgpt-modal">
+    <div class="chatgpt-modal-header">
+      <h3 class="chatgpt-modal-title" id="chatgptModalTitle">
+        <span>💬</span> Assistant NOIA
+      </h3>
+      <button class="chatgpt-modal-close" onclick="closeChatgptModal()">✕</button>
+    </div>
+    <div class="chatgpt-modal-body">
+      <iframe id="chatgptIframe" src="" allow="microphone"></iframe>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

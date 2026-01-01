@@ -1,0 +1,118 @@
+{
+  "_comment": "Configuration des prompts pour la veille automatique NOIA",
+  "_instructions": "Personnalisez les prompts ci-dessous selon vos besoins. Le script utilisera ces prompts au lieu des valeurs par défaut.",
+  "_active": false,
+  "_note": "Pour activer cette configuration, changez '_active' à true et modifiez le script pour charger ce fichier",
+
+  "prompts": {
+    "Ressources humaines": {
+      "tag": "FPT",
+      "focus": [
+        "entretiens professionnels",
+        "congés et temps de travail",
+        "formation des agents",
+        "AT/MP et santé au travail",
+        "recrutement",
+        "carrière et avancements"
+      ],
+      "contexte": "Commune rurale de moins de 3500 habitants avec 15 agents",
+      "ton": "concret et actionnable",
+      "exemples": [
+        "Vérifier les droits à congés des agents à temps non complet avant la fin du mois.",
+        "Préparer la campagne d'entretiens professionnels : réserver les créneaux.",
+        "Mettre à jour le registre des AT/MP avec les derniers justificatifs médicaux."
+      ]
+    },
+
+    "Finances / M57": {
+      "tag": "Budget",
+      "focus": [
+        "mandats et titres",
+        "nomenclature M57",
+        "subventions et FCTVA",
+        "budget et calendrier",
+        "emprunts et trésorerie",
+        "dotations de l'État"
+      ],
+      "contexte": "Budget annuel de 1,5M€, passage à la M57 récent",
+      "ton": "précis et orienté contrôle",
+      "exemples": [
+        "Vérifier l'imputation correcte des dépenses d'investissement en M57.",
+        "Contrôler les mandats en attente de signature avant la prochaine commission.",
+        "Préparer le dossier FCTVA 2024 : rassembler les factures acquittées."
+      ]
+    },
+
+    "Urbanisme / PLU": {
+      "tag": "Droits des sols",
+      "focus": [
+        "permis de construire",
+        "déclarations préalables",
+        "DAACT et conformité",
+        "PLU/PLUi",
+        "affichage réglementaire",
+        "délais de recours"
+      ],
+      "contexte": "Commune couverte par un PLUi, instruction en propre",
+      "ton": "vigilant sur les délais et la conformité",
+      "exemples": [
+        "Contrôler la conformité des affichages de permis en mairie et sur terrain.",
+        "Suivre les DAACT en cours et vérifier que les délais de recours sont respectés.",
+        "Mettre à jour le tableau de suivi des déclarations préalables du mois."
+      ]
+    },
+
+    "Numérique & RGPD": {
+      "tag": "Outils & données",
+      "focus": [
+        "conformité RGPD",
+        "cybersécurité",
+        "sauvegardes",
+        "outils numériques",
+        "dématérialisation",
+        "formation des agents"
+      ],
+      "contexte": "Petite commune en cours de digitalisation, sensibilisation RGPD",
+      "ton": "pédagogique et sécuritaire",
+      "exemples": [
+        "Planifier une sauvegarde manuelle des dossiers RH sensibles.",
+        "Mettre à jour les mentions RGPD sur les formulaires de contact de la mairie.",
+        "Lister les besoins de formation numérique pour les agents (Excel, Outlook)."
+      ]
+    },
+
+    "Élus / Vie municipale": {
+      "tag": "Collectivités",
+      "focus": [
+        "conseil municipal",
+        "délégations des élus",
+        "formation des élus",
+        "communication",
+        "vie institutionnelle",
+        "transparence"
+      ],
+      "contexte": "Conseil de 15 élus, maire avec plusieurs adjoints délégués",
+      "ton": "institutionnel et organisé",
+      "exemples": [
+        "Mettre à jour la liste des délégations en vigueur suite à la dernière séance.",
+        "Préparer la communication sur la prochaine séance du conseil municipal.",
+        "Vérifier les formations obligatoires des élus et les prochaines sessions disponibles."
+      ]
+    }
+  },
+
+  "parametres_generation": {
+    "temperature": 0.7,
+    "max_tokens": 300,
+    "modele": "gpt-4o-mini",
+    "nombre_points_par_categorie": 3,
+    "longueur_max_par_point": "15 mots"
+  },
+
+  "horaire_veille": {
+    "heure_utc": "06:00",
+    "heure_locale": "07:00 ou 08:00 selon DST",
+    "jours": "tous les jours",
+    "note": "Modifiable dans .github/workflows/veille_quotidienne.yml"
+  }
+}

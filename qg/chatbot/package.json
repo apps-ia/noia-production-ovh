@@ -1,0 +1,33 @@
+{
+  "name": "noia-assistant-proxy",
+  "version": "1.0.0",
+  "description": "Proxy API sécurisé pour NOIA Assistant (chatbot IA pour collectivités)",
+  "main": "proxy-server.js",
+  "scripts": {
+    "start": "node proxy-server.js",
+    "dev": "nodemon proxy-server.js",
+    "test": "node proxy-server.js"
+  },
+  "keywords": [
+    "chatbot",
+    "openai",
+    "proxy",
+    "api",
+    "noia",
+    "collectivites"
+  ],
+  "author": "NOIA Collectivités",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}

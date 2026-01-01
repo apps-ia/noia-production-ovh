@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Télécharger RustDesk - Assistance NOIA</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #0f172a;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --border: #e2e8f0;
+      --shadow: rgba(15,23,42,0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --muted: #94a3b8;
+      --accent: #f1f5f9;
+      --primary: #3b82f6;
+      --border: #334155;
+      --shadow: rgba(0,0,0,0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+      color: var(--accent);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .logo {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .header p {
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .download-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--accent);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .download-btn:hover {
+      border-color: var(--primary);
+      background: var(--card);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .download-btn .icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .download-btn .title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .download-btn .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      margin-bottom: 20px;
+      padding-left: 50px;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .steps li strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .info-box {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .info-box strong {
+      color: var(--accent);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      font-size: 20px;
+      box-shadow: 0 2px 8px var(--shadow);
+      transition: all 0.2s ease;
+      z-index: 1000;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 640px) {
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .header p {
+        font-size: 16px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .download-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="Changer de thème">
+    <span id="themeIcon">🌙</span>
+  </button>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo">🖥️</div>
+      <h1>Assistance à distance - RustDesk</h1>
+      <p>Solution sécurisée pour le support des communes par NOIA</p>
+    </div>
+
+    <!-- Téléchargements -->
+    <div class="card">
+      <h2>
+        <span>📥</span>
+        Télécharger RustDesk
+      </h2>
+      <p style="color: var(--muted); margin-bottom: 20px;">
+        Choisissez la version adaptée à votre système d'exploitation. RustDesk est <strong>100% gratuit et open-source</strong>.
+      </p>
+
+      <div class="download-grid">
+        <a href="https://rustdesk.com" class="download-btn" target="_blank">
+          <div class="icon">🪟</div>
+          <div class="title">Windows</div>
+          <div class="subtitle">Windows 7/8/10/11</div>
+        </a>
+
+        <a href="https://rustdesk.com" class="download-btn" target="_blank">
+          <div class="icon">🍎</div>
+          <div class="title">macOS</div>
+          <div class="subtitle">macOS 10.14+</div>
+        </a>
+
+        <a href="https://rustdesk.com" class="download-btn" target="_blank">
+          <div class="icon">🐧</div>
+          <div class="title">Linux</div>
+          <div class="subtitle">Ubuntu, Debian, Fedora</div>
+        </a>
+      </div>
+
+      <div class="info-box" style="margin-top: 16px;">
+        <strong>💡 Comment télécharger :</strong><br>
+        1. Cliquez sur votre système d'exploitation ci-dessus pour accéder au site officiel RustDesk<br>
+        2. Cliquez sur le bouton de téléchargement correspondant à votre système<br>
+        3. Le téléchargement commencera automatiquement<br><br>
+        <strong>Alternative :</strong> <a href="https://github.com/rustdesk/rustdesk/releases/latest" target="_blank" style="color: var(--primary); text-decoration: underline;">Télécharger depuis GitHub Releases</a>
+      </div>
+
+      <div class="info-box" style="margin-top: 24px;">
+        <strong>ℹ️ Version préconfigurée disponible</strong><br>
+        Pour faciliter la connexion, une version préconfigurée avec le serveur NOIA (<code>remote.noia.fr</code>) sera bientôt disponible. Cette version ne nécessitera aucune configuration manuelle.
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="card">
+      <h2>
+        <span>📋</span>
+        Comment installer RustDesk ?
+      </h2>
+
+      <ul class="steps">
+        <li>
+          <strong>Téléchargez le fichier</strong><br>
+          Cliquez sur le bouton correspondant à votre système d'exploitation ci-dessus.
+        </li>
+
+        <li>
+          <strong>Installez le logiciel</strong><br>
+          Double-cliquez sur le fichier téléchargé et suivez les instructions d'installation.
+        </li>
+
+        <li>
+          <strong>Lancez RustDesk</strong><br>
+          Une fois installé, ouvrez RustDesk. Vous verrez votre <strong>ID RustDesk</strong> (9 chiffres) sur l'écran principal.
+        </li>
+
+        <li>
+          <strong>Communiquez vos identifiants au SGM</strong><br>
+          Envoyez votre <strong>ID RustDesk</strong> et votre <strong>mot de passe</strong> (configurable dans les paramètres) au Secrétaire Général de Mairie numérique.
+        </li>
+
+        <li>
+          <strong>Autorisez les connexions</strong><br>
+          Lorsque le SGM se connectera, vous recevrez une notification. Cliquez sur <strong>"Accepter"</strong> pour autoriser l'accès à distance.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sécurité -->
+    <div class="card">
+      <h2>
+        <span>🔒</span>
+        Sécurité et confidentialité
+      </h2>
+
+      <ul style="list-style: disc; padding-left: 20px; color: var(--muted); line-height: 1.8;">
+        <li><strong style="color: var(--accent);">Chiffrement de bout en bout :</strong> Toutes les connexions sont chiffrées avec les mêmes protocoles que les banques en ligne.</li>
+        <li><strong style="color: var(--accent);">Vous gardez le contrôle :</strong> Vous devez accepter chaque connexion. Personne ne peut accéder sans votre autorisation.</li>
+        <li><strong style="color: var(--accent);">Aucune donnée collectée :</strong> RustDesk ne collecte aucune donnée personnelle. Tout est conforme au RGPD.</li>
+        <li><strong style="color: var(--accent);">Open-source :</strong> Le code source est public et audité par la communauté internationale.</li>
+      </ul>
+
+      <div class="info-box">
+        <strong>💡 Bon à savoir</strong><br>
+        Vous pouvez voir tout ce que fait le SGM pendant la connexion. La session peut être interrompue à tout moment en cliquant sur le bouton "Déconnecter".
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="card">
+      <h2>
+        <span>❓</span>
+        Questions fréquentes
+      </h2>
+
+      <div style="display: grid; gap: 16px;">
+        <div>
+          <strong style="color: var(--accent); display: block; margin-bottom: 6px;">RustDesk est-il vraiment gratuit ?</strong>
+          <p style="color: var(--muted); font-size: 14px;">
+            Oui, RustDesk est 100% gratuit et open-source. Il n'y a aucun coût caché, ni abonnement.
+          </p>
+        </div>
+
+        <div>
+          <strong style="color: var(--accent); display: block; margin-bottom: 6px;">Dois-je laisser RustDesk ouvert en permanence ?</strong>
+          <p style="color: var(--muted); font-size: 14px;">
+            Non, vous pouvez fermer RustDesk après utilisation. Ouvrez-le uniquement lorsque vous avez besoin d'assistance.
+          </p>
+        </div>
+
+        <div>
+          <strong style="color: var(--accent); display: block; margin-bottom: 6px;">Le SGM peut-il se connecter sans mon autorisation ?</strong>
+          <p style="color: var(--muted); font-size: 14px;">
+            Non, chaque connexion nécessite votre accord explicite. Vous recevez une notification et devez cliquer sur "Accepter".
+          </p>
+        </div>
+
+        <div>
+          <strong style="color: var(--accent); display: block; margin-bottom: 6px;">Que faire si j'ai un problème d'installation ?</strong>
+          <p style="color: var(--muted); font-size: 14px;">
+            Contactez votre SGM par email ou téléphone. Il pourra vous guider pas à pas dans l'installation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact SGM -->
+  <div class="card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; text-align: center;">
+    <h2 style="color: white; margin-bottom: 12px;">
+      <span>📞</span>
+      Besoin d'aide ?
+    </h2>
+    <p style="font-size: 16px; margin-bottom: 20px; opacity: 0.9;">
+      Votre Secrétaire Général de Mairie numérique est à votre disposition
+    </p>
+    <div style="background: rgba(255,255,255,0.1); padding: 16px; border-radius: 12px; backdrop-filter: blur(10px);">
+      <p style="font-size: 14px; margin: 0; opacity: 0.9;">
+        En cas de difficulté d'installation, contactez votre SGM qui vous guidera pas à pas.
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>
+      <strong>NOIA Collectivités</strong> — L'intelligence administrative au service du temps public<br>
+      <a href="https://rustdesk.com" target="_blank">Site officiel RustDesk</a> ·
+      <a href="https://github.com/rustdesk/rustdesk" target="_blank">Code source (GitHub)</a>
+    </p>
+    <p style="margin-top: 12px; font-size: 13px; opacity: 0.7;">
+      📄 Page publique — Partagez ce lien directement avec vos communes
+    </p>
+  </div>
+
+  <script>
+    // Gestion du thème clair/sombre
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('noia_theme', newTheme);
+
+      const icon = document.getElementById('themeIcon');
+      icon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    }
+
+    // Initialiser le thème au chargement
+    (function initTheme() {
+      const savedTheme = localStorage.getItem('noia_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+      }
+    })();
+
+    // Vérifier et mettre à jour les liens de téléchargement vers la dernière version
+    // (optionnel : peut être amélioré avec un fetch vers l'API GitHub)
+    console.log('✓ Page de téléchargement RustDesk chargée');
+  </script>
+</body>
+</html>
