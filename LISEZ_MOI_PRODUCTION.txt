@@ -1,0 +1,275 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              🚀 NOIA PRODUCTION OVH - PRÊT POUR DÉPLOIEMENT ✅               ║
+║                                                                              ║
+║                  Version Épurée - Optimisée pour OVH FTP                     ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+📦 NOUVEAU DOSSIER GITHUB CRÉÉ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔗 Repository GitHub : https://github.com/apps-ia/noia-production-ovh
+📍 Branche : main
+✅ Statut : Prêt pour upload FTP sur OVH
+📊 Contenu : 33 fichiers, 6 répertoires (~9 340 lignes)
+
+
+✨ DIFFÉRENCE AVEC L'ANCIEN DOSSIER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ ANCIEN (QG_NOIA) :
+   • 248 fichiers
+   • Archives incluses
+   • Fichiers de développement
+   • Commits multiples
+   • Documentation exhaustive
+
+✅ NOUVEAU (noia-production-ovh) :
+   • 33 fichiers uniquement ⭐
+   • Pas d'archives
+   • Uniquement fichiers essentiels
+   • Version épurée
+   • Documentation concise
+   • Optimisé pour OVH FTP
+
+
+📁 CONTENU INCLUS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Pages Web :
+   • index.html (page d'accueil)
+   • telechargement.html
+   • www.403.html (page erreur)
+
+✅ Espace QG Protégé :
+   • qg/login.html
+   • qg/index.html (dashboard)
+   • qg/logout.html
+   • qg/Data/ (données de veille)
+
+✅ Chatbot IA :
+   • qg/chatbot/assistant.html
+   • qg/chatbot/chat-api.js
+   • qg/chatbot/config.js
+   • qg/chatbot/knowledge-base.json
+   • + 5 autres fichiers
+
+✅ Configuration :
+   • .htaccess (Apache optimisé)
+   • .htpasswd.example
+   • apache-vhost.conf.example
+
+✅ Scripts :
+   • scripts/veille_automatique.py
+   • deploy.sh
+   • generer_veille.sh / .bat
+
+✅ Documentation :
+   • GUIDE_DEPLOIEMENT_OVH.md ⭐ GUIDE PRINCIPAL
+   • README_PRODUCTION.md
+   • DEMARRAGE_RAPIDE.md
+   • DEPLOIEMENT_COMPLET.md
+
+
+🚀 DÉPLOIEMENT EN 3 ÉTAPES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  CLONER LE REPO GITHUB
+    ```bash
+    git clone https://github.com/apps-ia/noia-production-ovh.git
+    cd noia-production-ovh
+    ```
+
+2️⃣  UPLOADER SUR OVH (FTP)
+    • Télécharger FileZilla : https://filezilla-project.org/
+    • Se connecter à OVH (Manager OVH → FTP-SSH)
+    • Glisser-déposer TOUT le contenu vers /www/
+    • Attendre fin du transfert (2-5 minutes)
+
+3️⃣  CONFIGURER LE CHATBOT
+    • Obtenir clé API OpenAI : https://platform.openai.com/api-keys
+    • Éditer qg/chatbot/config.js
+    • Remplacer : openaiKey: ''
+    • Par : openaiKey: 'sk-proj-VOTRE_CLE'
+    • Ré-uploader config.js
+
+⏱️  TEMPS TOTAL : 15-30 MINUTES
+💰 COÛT : 8-57€/mois (OVH + OpenAI API)
+
+
+📖 DOCUMENTATION COMPLÈTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📄 GUIDE_DEPLOIEMENT_OVH.md (12 KB)
+   → Guide complet pas à pas pour OVH
+   → Upload FTP avec FileZilla
+   → Configuration SSL/HTTPS
+   → Authentification Apache
+   → Dépannage complet
+   → ⭐ À LIRE EN PREMIER
+
+📄 README_PRODUCTION.md (8 KB)
+   → Vue d'ensemble du dossier
+   → Contenu inclus
+   → Checklist de déploiement
+
+📄 DEMARRAGE_RAPIDE.md
+   → Déploiement ultra-rapide
+
+📄 DEPLOIEMENT_COMPLET.md
+   → Toutes les solutions d'hébergement
+
+
+⚙️  CONFIGURATION MINIMALE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Hébergement OVH :
+   • Offre Perso (3€/mois) ou Pro (7€/mois)
+   • SSH/FTP activé
+   • Apache avec mod_rewrite
+   • SSL Let's Encrypt (gratuit)
+
+API OpenAI :
+   • Clé API : https://platform.openai.com/api-keys
+   • Crédits : Minimum 5€
+   • Modèle : GPT-4o-mini
+
+Domaine :
+   • noia.erelys.fr
+   • DNS pointé vers OVH
+
+
+🔒 FICHIERS À CONFIGURER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️  OBLIGATOIRE :
+
+1. qg/chatbot/config.js
+   → Ligne 14 : openaiKey: 'sk-proj-VOTRE_CLE'
+
+2. qg/login.html
+   → Lignes 54-58 : Modifier les identifiants par défaut
+   → noia / NOIA2025! ← À CHANGER !
+   → nora / Admin123! ← À CHANGER !
+
+✅ OPTIONNEL (mais recommandé) :
+
+3. .htaccess
+   → Ligne 41 : AuthUserFile (si authentification Apache)
+
+4. qg/Data/infos_du_jour.json
+   → Mettre à jour les infos de veille quotidiennes
+
+
+✅ CHECKLIST DE DÉPLOIEMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Avant Upload FTP :
+□ Lire GUIDE_DEPLOIEMENT_OVH.md
+□ Hébergement OVH actif
+□ Accès FTP/SSH obtenus (Manager OVH)
+□ FileZilla installé
+
+Upload FTP :
+□ Connexion FTP réussie
+□ Tous les fichiers uploadés dans /www/
+□ Permissions vérifiées (644/755)
+
+Configuration :
+□ config.js édité avec clé API OpenAI
+□ login.html : identifiants modifiés
+□ .htaccess vérifié et actif
+
+OVH :
+□ SSL/HTTPS activé (Manager OVH)
+□ Domaine noia.erelys.fr configuré
+□ DNS résolu (nslookup)
+
+Tests :
+□ https://noia.erelys.fr accessible
+□ https://noia.erelys.fr/qg/login.html fonctionne
+□ Connexion QG réussie
+□ https://noia.erelys.fr/qg/chatbot/assistant.html accessible
+□ Chatbot répond aux questions
+□ Fichiers sensibles protégés (.env bloqué)
+
+
+💰 COÛTS MENSUELS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Hébergement OVH :
+   • Perso : 2.99€/mois HT (3.59€ TTC)
+   • Pro : 6.99€/mois HT (8.39€ TTC)
+
+API OpenAI :
+   • Léger (50 q/jour) : 5-15€
+   • Modéré (200 q/jour) : 20-50€
+   • Intensif (500 q/jour) : 50-150€
+
+SSL : GRATUIT (Let's Encrypt)
+Domaine .fr : ~8€/an
+
+TOTAL : 8-57€/mois (selon usage)
+
+
+📞 SUPPORT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GitHub :
+   📦 https://github.com/apps-ia/noia-production-ovh
+
+Documentation :
+   📖 GUIDE_DEPLOIEMENT_OVH.md (dans le repo)
+   📖 README_PRODUCTION.md
+
+OVH :
+   🌐 https://www.ovh.com/manager/web/
+   📞 https://www.ovh.com/fr/support/
+
+NOIA :
+   📧 support@noia.erelys.fr
+
+
+🔗 URLS IMPORTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 GitHub Production :
+   https://github.com/apps-ia/noia-production-ovh
+
+📦 GitHub Complet (archives incluses) :
+   https://github.com/apps-ia/QG_NOIA
+
+🌐 Site (après déploiement) :
+   https://noia.erelys.fr
+   https://noia.erelys.fr/qg/login.html
+   https://noia.erelys.fr/qg/chatbot/assistant.html
+
+☁️  OVH Manager :
+   https://www.ovh.com/manager/web/
+
+🔑 OpenAI API :
+   https://platform.openai.com/api-keys
+
+
+🎯 PROCHAINE ÉTAPE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👉 Ouvrir : GUIDE_DEPLOIEMENT_OVH.md
+
+   Ce guide contient toutes les instructions détaillées
+   pour déployer votre site sur OVH en 15-30 minutes.
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                 🎉 SITE PRÊT POUR UPLOAD FTP SUR OVH ! 🎉                    ║
+║                                                                              ║
+║              Suivez le GUIDE_DEPLOIEMENT_OVH.md pour commencer              ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+© 2025 NOIA Collectivités - Version Production
+Créé le 1er janvier 2026
